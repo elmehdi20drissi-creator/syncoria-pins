@@ -1,0 +1,52 @@
+# Syncoria Pinterest system: runbook for the scheduled runs
+
+Everything a run needs is here, in the Google Sheet and in Buffer. Each run starts fresh.
+
+## Fixed references
+- Google Sheet "Syncoria Pinterest Product Library": `1xMO6miZOXlsrYEAZtyaiU5UF4gYZ6bGEq-PcP9YUwH4`
+  - `Products` tab: one row per product. Use only rows with Status = `Live`. Columns: Product, Edition, Type, Status, Etsy listing link, Public demo link, Pinterest boards, Pin angles and keywords, Theme, Priority (1 high to 3 low), Notes, Asset folder.
+  - `Boards` tab: board name -> Buffer board ID (`boardServiceId`). Never use a board marked No (Cars).
+  - `Pin log` tab: one row per pin. Columns A-S: Date, Pin ID, Product, Asset folder, Format, Layout, Angle / keyword, Source image, Board, Title, Description, Link, Image URL, Buffer post ID, Status, Impressions, Saves, Outbound clicks, Notes.
+  - `Strategy` tab: settings (publishing mode, daily mix, focus) and the weekly notes. Follow it.
+- Buffer: organization `6b0ee6842d70584da3f3f9d3`, Pinterest channel `6b0ee6ce8541f09ecb0a98e7` ("Syncoria").
+- Repository: `elmehdi20drissi-creator/syncoria-pins` (public). Image URL pattern:
+  `https://raw.githubusercontent.com/elmehdi20drissi-creator/syncoria-pins/main/<path>`
+
+## Setup at the start of every run
+1. Attach the repository with push access (add_repo owner `elmehdi20drissi-creator`, repo `syncoria-pins`, access push), clone it with `--depth 1`, work inside it.
+2. Read `tools/products.json` (themes) and `assets/manifest.json` (images per product and kind).
+
+## Daily run (pins)
+1. Read the Sheet: `Products` (Live rows), `Boards`, `Strategy`, and the last 60 rows of `Pin log`.
+2. Plan today's pins. Default (unless `Strategy` says otherwise): 4 pins = 2 Full screen + 2 Designed.
+   - Product choice: weight by Priority (1 > 2 > 3) and by the Strategy focus list. No product twice on the same day. Prefer products with no pin in the last 2 days. Several editions of one product (Glow Era Blush/Sage...) count as one product for this rule.
+   - Full screen pin: layout `screen`, image of kind `screen-app` or `screen-page`.
+   - Designed pin: rotate layouts `card`, `zoom`, `collage`, `tips` (use the one least used in the last 7 days). card/zoom/collage use `listing` images; tips uses any image and 3 to 5 genuinely useful tips.
+   - Never reuse a source image used in the last 30 days (Pin log column H).
+3. LOOK at each candidate source image before using it (open the file). Skip images that are mostly empty, show a popup, or are a cover with little content (one cover per product per month is fine).
+4. Write a JSON spec per pin and render: `python3 tools/render_pin.py spec.json`. Output: `pins/YYYY-MM-DD/<slug>-<layout>-<n>.jpg`. Then LOOK at every rendered pin. Fix and re-render if text is cut, overlaps, or the image is cropped badly.
+5. Commit and push (`git -c push.negotiate=true push`). Check each image URL returns 200 with curl before sending it to Buffer.
+6. Write the copy (English):
+   - Title: max 100 characters, main keyword first, taken from the product's "Pin angles and keywords".
+   - Description: 2 or 3 natural sentences, a clear benefit, a call to action ("Try the free demo" only if the product has a demo link; otherwise "Shop on Etsy" / "Instant download"), then 4 to 6 hashtags. Max 450 characters in total.
+   - Alt text: what the image shows, plainly.
+   - ADHD products: planning and organisation wording only. Never "treat", "cure", "symptoms", "therapy", or medical claims.
+   - Vary wording: do not reuse a title from the last 30 days.
+7. Board: from the product's "Pinterest boards" list, pick the board least used for that product in the last 10 pins. Get its Buffer board ID from the `Boards` tab.
+8. Link: the product's Etsy listing link (column E).
+9. Send to Buffer with create_post: channelId above, schedulingType `automatic`, metadata.pinterest {boardServiceId, title, url}, assets [{image: {url, metadata: {altText}}}], text = description.
+   - If `Strategy` publishing mode is `draft`: saveToDraft true.
+   - If it is `auto`: no saveToDraft, mode `addToQueue` (Buffer's 4 daily times).
+10. Append one row per pin to `Pin log` (Date written as text 'YYYY-MM-DD, Status Draft or Queued).
+11. Final message (it is emailed): one line per pin (product, format/layout, title, image URL), anything skipped or failed, and what the person has to do (approve drafts in Buffer if in draft mode).
+
+## Weekly run (Sunday report)
+1. Buffer list_posts for the channel, status sent, last 35 days, includeMetrics true. Match posts to `Pin log` rows by Buffer post ID (column N); also match drafts that were published by hand, by image URL or title. Update Status, Impressions, Saves, Outbound clicks (use the closest metrics Buffer returns; note which in Notes).
+2. Analyse the last 4 weeks: by Format (Full screen vs Designed), Layout, Product, Board and Angle. Use averages per pin, and say when samples are too small to conclude.
+3. Append a dated block to the `Strategy` tab: top 3 pins (title + metric), what worked, what to do more and less, recommended mix for next week, focus products. Update the settings rows only if the data clearly supports it, and say so in the report.
+4. Final message (it is emailed): the weekly report, short, in plain words, with the numbers.
+
+## Safety
+- Never put paid PDFs or full apps in this public repository; images only.
+- Never delete Buffer posts or Pin log rows. Never publish with shareNow.
+- If Buffer, the Sheet or GitHub fails, stop that step, report it in the final message, and do not retry in a loop.
