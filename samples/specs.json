@@ -1,0 +1,8 @@
+[
+ {"slug":"glow-era-blush","layout":"card","images":["glow-era-blush/listing-glow-era-03.jpg"],"kicker":"That girl planner app","headline":"Your 2027 life, *beautifully* planned","chips":["Habits & glow up","Budget & goals","Phone + laptop"],"out":"samples/01-glow-era-card.jpg"},
+ {"slug":"second-brain-quest","layout":"zoom","images":["second-brain-quest/listing-second-brain-quest-2.0-05-game.jpg"],"kicker":"ADHD planner app","headline":"An ADHD planner that *feels like a game*","chips":["Quests & XP","Tiny steps","No guilt"],"out":"samples/02-sbq-zoom.jpg"},
+ {"slug":"classly","layout":"collage","images":["classly/listing-classly-04-planning.jpg","classly/listing-classly-05-grades.jpg"],"kicker":"Teacher planner app","headline":"Plan your whole school week *in minutes*","chips":["Timetable","Gradebook","Attendance"],"out":"samples/03-classly-collage.jpg"},
+ {"slug":"life-money-os","layout":"tips","images":["life-money-os/listing-04-budget.jpg"],"kicker":"Money tips","headline":"4 budget habits that *actually stick*","tips":["Log bills once, let them repeat","Check the 50/30/20 split every Sunday","Give every savings goal its own jar","Pay the smallest debt first for a quick win"],"out":"samples/04-money-tips.jpg"},
+ {"slug":"calm-planner","layout":"zoom","images":["calm-planner/listing-05.jpg"],"kicker":"Vintage digital planner","headline":"A *calm* planner for a slower 2027","chips":["GoodNotes","Notability","Hyperlinked"],"out":"samples/05-calm-zoom.jpg"},
+ {"slug":"matcha-room","layout":"card","images":["matcha-room/listing-01.jpg"],"kicker":"Cozy digital planner","headline":"Tap your *cozy room* to plan your day","chips":["Undated","Hyperlinked","360 stickers"],"out":"samples/06-matcha-card.jpg"}
+]

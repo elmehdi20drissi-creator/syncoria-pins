@@ -1,0 +1,22 @@
+{
+  "glow-era-blush":       {"name": "Glow Era 2027", "sub": "That girl planner app", "bg": "#FBEFF0", "bg2": "#F4D9DC", "accent": "#C97B84", "ink": "#3B2A2E", "focus": "right", "cta": "Try the free demo"},
+  "glow-era-sage":        {"name": "Glow Era 2027", "sub": "Sage Edition planner app", "bg": "#EEF3EA", "bg2": "#D5E2CC", "accent": "#6F7F5E", "ink": "#2E3328", "focus": "right", "cta": "Try the free demo"},
+  "second-brain-quest":   {"name": "Second Brain Quest", "sub": "ADHD planner app", "bg": "#F1EEFA", "bg2": "#DCD3EE", "accent": "#7C68C4", "ink": "#2C2740", "focus": "right", "cta": "Try the free demo"},
+  "second-brain-quest-blossom": {"name": "Second Brain Quest", "sub": "Blossom Edition", "bg": "#FBEFF3", "bg2": "#F2D3DE", "accent": "#C45E83", "ink": "#3A2530", "focus": "right", "cta": "Try the free demo"},
+  "classly":              {"name": "Classly", "sub": "Teacher planner app", "bg": "#FFF3EC", "bg2": "#FBD9C6", "accent": "#E0704F", "ink": "#33261F", "focus": "right", "cta": "Try the free demo"},
+  "classly-berry":        {"name": "Classly", "sub": "Berry Edition", "bg": "#F8EEF3", "bg2": "#EBCFDD", "accent": "#A2456E", "ink": "#33202A", "focus": "right", "cta": "Try the free demo"},
+  "life-money-os":        {"name": "Life & Money OS", "sub": "Budget planner app", "bg": "#1C2238", "bg2": "#2A3352", "accent": "#D9B66A", "ink": "#F4EFE3", "dark": true, "focus": "right", "cta": "Try the free demo"},
+  "life-planner-sheets":  {"name": "Life Planner 2027", "sub": "Google Sheets + Excel", "bg": "#1C2238", "bg2": "#2A3352", "accent": "#D9B66A", "ink": "#F4EFE3", "dark": true, "focus": "center", "cta": "Shop on Etsy"},
+  "calm-adhd-planner":    {"name": "Calm ADHD Planner 2027", "sub": "Vintage digital planner", "bg": "#F3EADB", "bg2": "#E3D2B6", "accent": "#8A5A3C", "ink": "#3A2A1E", "focus": "center", "cta": "For GoodNotes & Notability"},
+  "calm-planner":         {"name": "Calm Planner 2027", "sub": "Vintage digital planner", "bg": "#F3EADB", "bg2": "#E3D2B6", "accent": "#8A5A3C", "ink": "#3A2A1E", "focus": "center", "cta": "For GoodNotes & Notability"},
+  "academia-planner":     {"name": "Academia Planner 2027", "sub": "Dark academia planner", "bg": "#E9E4D6", "bg2": "#C9CDB8", "accent": "#2F4A38", "ink": "#22281F", "focus": "center", "cta": "For GoodNotes & Notability"},
+  "glow-up-planner":      {"name": "Glow Up Planner 2027", "sub": "Digital planner for her", "bg": "#FCEFF2", "bg2": "#F3CFD8", "accent": "#BF7A8C", "ink": "#3D2229", "focus": "center", "cta": "For GoodNotes & Notability"},
+  "clean-home-fresh-linen": {"name": "Clean Home in 15", "sub": "Zone cleaning planner", "bg": "#F4F1EA", "bg2": "#DCE5DD", "accent": "#4E7A62", "ink": "#24302A", "focus": "center", "cta": "15 minutes a day"},
+  "clean-home-matcha":    {"name": "Clean Home in 15", "sub": "Zone cleaning planner", "bg": "#EEF2E6", "bg2": "#D3DFC2", "accent": "#6E8B3D", "ink": "#28301F", "focus": "center", "cta": "15 minutes a day"},
+  "clean-home-lavender-notebook": {"name": "Clean Home in 15", "sub": "Lavender cleaning planner", "bg": "#F3F0F8", "bg2": "#DED6EC", "accent": "#7A62A8", "ink": "#2C2638", "focus": "center", "cta": "15 minutes a day"},
+  "clean-home-lavender-linen": {"name": "Clean Home in 15", "sub": "Lavender cleaning planner", "bg": "#F3F0F8", "bg2": "#DED6EC", "accent": "#7A62A8", "ink": "#2C2638", "focus": "center", "cta": "15 minutes a day"},
+  "matcha-room":          {"name": "Matcha Room", "sub": "Cozy digital planner", "bg": "#EEF2E6", "bg2": "#D3DFC2", "accent": "#6E8B3D", "ink": "#28301F", "focus": "center", "cta": "For GoodNotes & Notability"},
+  "lavender-room":        {"name": "Lavender Room", "sub": "Cozy digital planner", "bg": "#F3F0F8", "bg2": "#DED6EC", "accent": "#7A62A8", "ink": "#2C2638", "focus": "center", "cta": "For GoodNotes & Notability"},
+  "stoneme":              {"name": "Stoneme", "sub": "Rhinestone template maker", "bg": "#F2F0F5", "bg2": "#D9D3E4", "accent": "#5C4A8A", "ink": "#25202F", "focus": "right", "cta": "Shop on Etsy"},
+  "inventory-tracker":    {"name": "Stocksmith", "sub": "Inventory tracker app", "bg": "#EEF4F3", "bg2": "#CFE3DF", "accent": "#1F6F67", "ink": "#1D2B2A", "focus": "right", "cta": "Try the free demo"}
+}
