@@ -1,0 +1,8 @@
+[
+ {"slug":"glow-era-blush","layout":"screen","images":["glow-era-blush/screen-app-home.jpg"],"label":"Glow Era 2027 · that girl planner app","out":"samples/07-glow-screen.jpg"},
+ {"slug":"calm-adhd-planner","layout":"screen","images":["calm-adhd-planner/screen-page-0005.jpg"],"label":"Calm ADHD Planner 2027","out":"samples/08-calm-screen.jpg"},
+ {"slug":"matcha-room","layout":"screen","images":["matcha-room/screen-page-0001.jpg"],"label":"Matcha Room · cozy digital planner","out":"samples/09-matcha-screen.jpg"},
+ {"slug":"life-money-os","layout":"screen","images":["life-money-os/screen-app-budget.jpg"],"label":"Life & Money OS · budget app","out":"samples/10-lmos-screen.jpg"},
+ {"slug":"classly","layout":"screen","images":["classly/screen-app-home.jpg"],"label":"Classly · teacher planner app","out":"samples/11-classly-screen.jpg"},
+ {"slug":"glow-up-planner","layout":"screen","images":["glow-up-planner/screen-page-0008.jpg"],"label":"Glow Up Planner 2027","out":"samples/12-glowup-screen.jpg"}
+]

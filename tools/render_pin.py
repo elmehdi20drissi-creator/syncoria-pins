@@ -4,7 +4,8 @@ Usage: python tools/render_pin.py spec.json [spec2.json ...]
 
 Spec keys:
   slug      product folder in assets/ (theme comes from tools/products.json)
-  layout    card | zoom | collage | tips
+  layout    screen | card | zoom | collage | tips
+            (screen = one real app screen or planner page, full bleed, small label only)
   images    list of image paths relative to assets/ (1 for card/zoom/tips, 2 for collage)
   kicker    short label above the headline
   headline  2 lines max; wrap words in *stars* for the italic accent color
@@ -46,6 +47,8 @@ def headline_html(text):
 
 def build(spec):
     p = PRODUCTS[spec["slug"]]
+    if spec["layout"] == "screen":
+        return build_screen(spec, p)
     dark = p.get("dark", False)
     card_bg = "#232B45" if dark else "#FFFFFF"
     chip_bg = "rgba(255,255,255,.08)" if dark else "rgba(255,255,255,.85)"
@@ -134,6 +137,30 @@ if(lay==='tips'){
 }}
 """ % lay
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{blobs}{top}{body}{cta_html}{foot}<script>{script}</script></body></html>'
+
+
+def build_screen(spec, p):
+    """Full-bleed real screen: the page fills the pin, with only a small label."""
+    from PIL import Image as _I
+    src = spec["images"][0]
+    w, h = _I.open(os.path.join(ROOT, "assets", src)).size
+    portrait = h / w >= 1.45  # real 2:3 app screens fill the pin; 3:4 or landscape pages are shown whole
+    label = spec.get("label") or p["name"]
+    css = f"""{FONTS}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
+.bgimg{{position:absolute;inset:-40px;background:url('{img_uri(src)}') center/cover;filter:blur(28px) saturate(1.1);opacity:.55}}
+.full{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}}
+.page{{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);max-width:920px;max-height:1330px;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.25)}}
+.tag{{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;background:rgba(255,255,255,.92);color:#2a2a2a;font:800 24px 'NU';padding:12px 26px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}}
+.tag b{{color:{p['accent'] if not p.get('dark') else '#8A6A1F'}}}
+"""
+    if portrait:
+        media = f'<img class="full" src="{img_uri(src)}">'
+    else:
+        media = f'<div class="bgimg"></div><img class="page" src="{img_uri(src)}">'
+    tag = f'<div class="tag"><b>{html.escape(label)}</b> · © Syncoria</div>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{media}{tag}<script>window.layoutPin=function(){{}}</script></body></html>'
 
 
 def render(specs):
