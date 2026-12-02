@@ -48,6 +48,14 @@ Buffer and Pinterest data arrive with about 3 days of delay, and a new pin keeps
 - Pins sent in the current week (less than 7 days old) are only counted ("N pins this week, results in next report"), never ranked or judged.
 - First report (Sunday 6 Dec 2026) only: there is no full previous week yet, so use the pins sent at least 3 days before the run, and say clearly that the data is early and partial.
 
+### Pinterest export (all pins, including the ~300 posted by hand before 30 Nov 2026)
+Buffer only knows the pins it published. For the full picture, El Mehdi drops a Pinterest Analytics export (CSV or Excel, "Top Pins" with impressions, saves, pin clicks, outbound clicks) or screenshots into the Google Drive folder "Pinterest exports" (folder ID `1N8QawSzQdfrlFhpm6Ev0u1IH6HLtSS-v`) before the Sunday run.
+- Read the most recent file in that folder (Drive search by parent folder, newest modified first). If it is older than 8 days, say so and use it only as context.
+- Use it as the main source of numbers when present: it covers old pins and Buffer pins. Pins that are not in the Pin log are "pre-system pins": analyse them by topic, product, format (full screenshot vs mockup vs text pin) and board, judging from the pin title, and list the top 10.
+- Compare pre-system pins with system pins, and say what the old winners teach (angles and formats to reuse).
+- Keep a running "Best pins ever" list (top 10 by impressions and by outbound clicks) in the `Strategy` tab, updated each week.
+- No export this week: do the report from Buffer data only and remind El Mehdi in one line to add the export next time.
+
 1. Buffer list_posts for the channel, status sent, last 42 days, includeMetrics true. Match posts to `Pin log` rows by Buffer post ID (column N); also match drafts that were published by hand, by image URL or title. Update Status, Impressions, Saves, Outbound clicks for every matched pin (use the closest metrics Buffer returns; note which in Notes, with the date the metrics were read).
 2. Analyse the analysis week, then the trend: by Format (Full screen vs Designed), Layout, Product, Board and Angle. Use averages per pin, and say when samples are too small to conclude.
 3. Append a dated block to the `Strategy` tab: which week was analysed, top 3 pins (title + metric), what worked, what to do more and less, recommended mix for next week, focus products. Update the settings rows only if the data clearly supports it, and say so in the report.
