@@ -41,10 +41,17 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
 11. Final message (it is emailed): one line per pin (product, format/layout, title, image URL), anything skipped or failed, and what the person has to do (approve drafts in Buffer if in draft mode).
 
 ## Weekly run (Sunday report)
-1. Buffer list_posts for the channel, status sent, last 35 days, includeMetrics true. Match posts to `Pin log` rows by Buffer post ID (column N); also match drafts that were published by hand, by image URL or title. Update Status, Impressions, Saves, Outbound clicks (use the closest metrics Buffer returns; note which in Notes).
-2. Analyse the last 4 weeks: by Format (Full screen vs Designed), Layout, Product, Board and Angle. Use averages per pin, and say when samples are too small to conclude.
-3. Append a dated block to the `Strategy` tab: top 3 pins (title + metric), what worked, what to do more and less, recommended mix for next week, focus products. Update the settings rows only if the data clearly supports it, and say so in the report.
-4. Final message (it is emailed): the weekly report, short, in plain words, with the numbers.
+Buffer and Pinterest data arrive with about 3 days of delay, and a new pin keeps growing for days. So the report never judges the current week.
+
+- **Analysis week** = pins sent from Monday to Sunday of the PREVIOUS week (for a run on Sunday D: sent between D-13 and D-7, inclusive). Example: the run on Sunday 13 Dec analyses pins sent Monday 30 Nov to Sunday 6 Dec.
+- **Trend** = all pins sent at least 7 days before the run, over the last 5 weeks.
+- Pins sent in the current week (less than 7 days old) are only counted ("N pins this week, results in next report"), never ranked or judged.
+- First report (Sunday 6 Dec 2026) only: there is no full previous week yet, so use the pins sent at least 3 days before the run, and say clearly that the data is early and partial.
+
+1. Buffer list_posts for the channel, status sent, last 42 days, includeMetrics true. Match posts to `Pin log` rows by Buffer post ID (column N); also match drafts that were published by hand, by image URL or title. Update Status, Impressions, Saves, Outbound clicks for every matched pin (use the closest metrics Buffer returns; note which in Notes, with the date the metrics were read).
+2. Analyse the analysis week, then the trend: by Format (Full screen vs Designed), Layout, Product, Board and Angle. Use averages per pin, and say when samples are too small to conclude.
+3. Append a dated block to the `Strategy` tab: which week was analysed, top 3 pins (title + metric), what worked, what to do more and less, recommended mix for next week, focus products. Update the settings rows only if the data clearly supports it, and say so in the report.
+4. Final message (it is emailed): the weekly report, short, in plain words, with the numbers, starting with the dates of the analysis week.
 
 ## Safety
 - Never put paid PDFs or full apps in this public repository; images only.
