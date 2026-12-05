@@ -35,6 +35,7 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
    - Vary wording: do not reuse a title from the last 30 days.
 7. Board: from the product's "Pinterest boards" list, pick the board least used for that product in the last 10 pins. Get its Buffer board ID from the `Boards` tab.
 8. Link: the product's Etsy listing link (column E).
+   - If a pin ever links to a demo (only once El Mehdi approves the demo-link test, see Action plan), take the demo link from column F and add the Pinterest tag: `?src=pinterest`, or `&src=pinterest` if the link already has a `?` (for example `?theme=sage&src=pinterest`). Never put the tag in the sheet itself: the sheet keeps the plain links, which the Etsy listings also use.
 9. Send to Buffer with create_post: channelId above, schedulingType `automatic`, metadata.pinterest {boardServiceId, title, url}, assets [{image: {url, metadata: {altText}}}], text = description.
    - If `Strategy` publishing mode is `draft`: saveToDraft true.
    - If it is `auto`: no saveToDraft, mode `addToQueue` (Buffer's 4 daily times).
