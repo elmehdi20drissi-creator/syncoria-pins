@@ -8,6 +8,7 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
   - `Boards` tab: board name -> Buffer board ID (`boardServiceId`). Never use a board marked No (Cars).
   - `Pin log` tab: one row per pin. Columns A-S: Date, Pin ID, Product, Asset folder, Format, Layout, Angle / keyword, Source image, Board, Title, Description, Link, Image URL, Buffer post ID, Status, Impressions, Saves, Outbound clicks, Notes.
   - `Strategy` tab: settings (publishing mode, daily mix, focus) and the weekly notes. Follow it.
+  - `Dashboard`, `Weekly KPIs`, `PDCA`, `Action plan` tabs: weekly visual management, filled by the Sunday run (see "Dashboard tabs").
 - Buffer: organization `6b0ee6842d70584da3f3f9d3`, Pinterest channel `6b0ee6ce8541f09ecb0a98e7` ("Syncoria").
 - Repository: `elmehdi20drissi-creator/syncoria-pins` (public). Image URL pattern:
   `https://raw.githubusercontent.com/elmehdi20drissi-creator/syncoria-pins/main/<path>`
@@ -59,7 +60,30 @@ Buffer only knows the pins it published. For the full picture, El Mehdi drops a 
 1. Buffer list_posts for the channel, status sent, last 42 days, includeMetrics true. Match posts to `Pin log` rows by Buffer post ID (column N); also match drafts that were published by hand, by image URL or title. Update Status, Impressions, Saves, Outbound clicks for every matched pin (use the closest metrics Buffer returns; note which in Notes, with the date the metrics were read).
 2. Analyse the analysis week, then the trend: by Format (Full screen vs Designed), Layout, Product, Board and Angle. Use averages per pin, and say when samples are too small to conclude.
 3. Append a dated block to the `Strategy` tab: which week was analysed, top 3 pins (title + metric), what worked, what to do more and less, recommended mix for next week, focus products. Update the settings rows only if the data clearly supports it, and say so in the report.
-4. Final message (it is emailed): the weekly report, short, in plain words, with the numbers, starting with the dates of the analysis week.
+4. Fill the dashboard tabs (section below).
+5. Final message (it is emailed): the weekly report, short, in plain words, with the numbers, starting with the dates of the analysis week. Then: PDCA decision for next week, actions closed this week, new actions, and every LATE action (deadline passed, not Done) with its owner, at the top of the list.
+
+### Dashboard tabs (Weekly KPIs, PDCA, Action plan, Dashboard)
+Sheet IDs: `Dashboard` 5, `Weekly KPIs` 4, `PDCA` 6, `Action plan` 7. Rows are 1-based in A1 notation below.
+
+**Weekly KPIs** (one row per week, Monday start; columns A-W):
+- A Week start, B Week end (formula), C Data status, D Impressions, E Engagements, F Saves, G Outbound clicks (D-G = whole Pinterest account), H-S formulas (rates, pins counted from Pin log, full-screen vs designed impressions/clicks summed from Pin log), T Etsy visits from Pinterest, U Etsy orders, V SYNCOPIN uses (T-V typed by El Mehdi, never overwrite them), W Notes.
+- Never type into B or H-S: they are formulas, pre-filled down to row 60.
+- Each Sunday: make sure there is a row for the analysis week and for the current week (add the next Monday in column A if missing). Fill D-G for the analysis week from the Pinterest export (account totals for those 7 days); if there is no export, use Buffer aggregated metrics for the channel and write "Buffer only, system pins" in W. Set C to `Final` for the analysis week, `Partial` for a week still maturing. A week can be refreshed the next Sunday (data keeps arriving); say so in W.
+- Row 2 (23-29 Nov) is the baseline before the system: fill D-G from the export if it covers those days.
+- Charts 1266621249 (Impressions per week) and 1471961795 (Outbound clicks per week) read the chart data block `Dashboard!B67:D126`. Google drops a chart series while its column has no number, so after filling D-G the first time, re-apply the series with `updateChartSpec`: same spec as now, plus series `{sheetId 5, rows 66-126, column index 2}` (impressions, LINE) and `{sheetId 5, rows 66-126, column index 3}` (clicks, COLUMN), headerCount 1. Check with get_spreadsheet that both charts have a series.
+
+**PDCA** (one row per week; columns A-H: Week start, Week end, Plan, Do, Check, Act, Actions, Cycle status Open/Closed):
+- Close the analysis week's row: complete Check with the final numbers vs the weekly targets in `Dashboard!F8:F17` (Plan was the goal and hypothesis), write Act (the decision: keep, change, stop), list the action numbers in G, set H to `Closed`.
+- Add a new row for the coming week: Plan = goal + hypothesis + mix and focus from the Act decision; Do = filled the next Sunday (what actually ran: pins created/sent, tests); H `Open`.
+
+**Action plan** (columns A-J: No., Action, Created, Owner `Me`/`Claude`, Deadline, Status `Not started`/`In progress`/`Done`/`Blocked`/`Cancelled`, Comment, PDCA week (Monday date), Result, Days late = formula):
+- Update the status of every Claude action you did this run (Done + Result with the number or link). Do not change El Mehdi's statuses, except: if you can see from the data that his action is done (for example the export file is in Drive, the drafts are published, the coupon is used), set it to Done and say so in Comment.
+- New actions from the Act decision: next number, Created = today, owner, realistic deadline, PDCA week. Copy the J formula from the row above if J is empty. Keep each action concrete (one verb, one result).
+- Never delete rows; use `Cancelled`.
+- Late = deadline before today and status not Done/Cancelled (red in the sheet). List them in the email.
+
+**Dashboard**: formulas only, nothing to type, except the weekly targets in `F8:F17` (inputs). Change a target only if El Mehdi asks, or propose a new one in the email.
 
 ## Safety
 - Never put paid PDFs or full apps in this public repository; images only.
