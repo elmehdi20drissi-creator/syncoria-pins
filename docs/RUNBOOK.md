@@ -51,12 +51,21 @@ Buffer and Pinterest data arrive with about 3 days of delay, and a new pin keeps
 - First report (Sunday 6 Dec 2026) only: there is no full previous week yet, so use the pins sent at least 3 days before the run, and say clearly that the data is early and partial.
 
 ### Pinterest export (all pins, including the ~300 posted by hand before 30 Nov 2026)
-Buffer only knows the pins it published. For the full picture, El Mehdi drops a Pinterest Analytics export (CSV or Excel, "Top Pins" with impressions, saves, pin clicks, outbound clicks) or screenshots into the Google Drive folder "Pinterest exports" (folder ID `1N8QawSzQdfrlFhpm6Ev0u1IH6HLtSS-v`) before the Sunday run.
-- Read the most recent file in that folder (Drive search by parent folder, newest modified first). If it is older than 8 days, say so and use it only as context.
+Buffer only knows the pins it published. For the full picture, El Mehdi drops 2 files into the Google Drive folder "Pinterest exports" (folder ID `1N8QawSzQdfrlFhpm6Ev0u1IH6HLtSS-v`) before the Sunday run:
+1. **CSV export**, Analytics > Overview, date range "Last 30 days". It holds daily impressions only, plus 30-day totals per board (impressions, engagement, pin clicks, outbound clicks, saves) and the top pins created in the last 30 days (impressions only, pins with 4+ impressions).
+2. **Screenshot of Analytics > Overview with Date range = Custom, Monday to Sunday of the analysis week.** Its "Overall performance" boxes (impressions, engagements, outbound clicks, saves) are the only exact weekly source for engagements, saves and outbound clicks.
+
+Data rules (they caused wrong numbers in the first report):
+- Never use Pinterest's "Last 7 days": it covers 8 days (for example 29 Nov-6 Dec).
+- Weekly impressions = sum of the daily CSV rows from Monday to Sunday of the analysis week. Engagements, saves, outbound clicks = the Monday-Sunday screenshot. Never put 30-day board totals or an 8-day figure in a weekly row.
+- If there is no Monday-Sunday screenshot, leave Weekly KPIs E-G empty for that week and say so in W and in the email. If a number is approximate, write how it was obtained in W.
+- Days marked as estimates in the CSV (usually the last 2) and the day of the run are not final: refresh that week the next Sunday.
+- Buffer per-pin metrics lag (check `metricsUpdatedAt`) and have no outbound clicks: in the Pin log, prefer the CSV top-pins impressions when the pin is listed (match by the pin ID in Buffer's `externalLink`, get_post), and write the source in Notes.
+- Read the most recent files in that folder (Drive search by parent folder, newest modified first; images are read with read_file_content). If the CSV is older than 8 days, say so and use it only as context.
 - Use it as the main source of numbers when present: it covers old pins and Buffer pins. Pins that are not in the Pin log are "pre-system pins": analyse them by topic, product, format (full screenshot vs mockup vs text pin) and board, judging from the pin title, and list the top 10.
 - Compare pre-system pins with system pins, and say what the old winners teach (angles and formats to reuse).
 - Keep a running "Best pins ever" list (top 10 by impressions and by outbound clicks) in the `Strategy` tab, updated each week.
-- No export this week: do the report from Buffer data only and remind El Mehdi in one line to add the export next time.
+- No export this week: do the report from Buffer data only and remind El Mehdi in one line to add the CSV and the Monday-Sunday screenshot next time.
 
 1. Buffer list_posts for the channel, status sent, last 42 days, includeMetrics true. Match posts to `Pin log` rows by Buffer post ID (column N); also match drafts that were published by hand, by image URL or title. Update Status, Impressions, Saves, Outbound clicks for every matched pin (use the closest metrics Buffer returns; note which in Notes, with the date the metrics were read).
 2. Analyse the analysis week, then the trend: by Format (Full screen vs Designed), Layout, Product, Board and Angle. Use averages per pin, and say when samples are too small to conclude.
@@ -70,7 +79,7 @@ Sheet IDs: `Dashboard` 5, `Weekly KPIs` 4, `PDCA` 6, `Action plan` 7. Rows are 1
 **Weekly KPIs** (one row per week, Monday start; columns A-W):
 - A Week start, B Week end (formula), C Data status, D Impressions, E Engagements, F Saves, G Outbound clicks (D-G = whole Pinterest account), H-S formulas (rates, pins counted from Pin log, full-screen vs designed impressions/clicks summed from Pin log), T Etsy visits from Pinterest, U Etsy orders, V SYNCOPIN uses (T-V typed by El Mehdi, never overwrite them), W Notes.
 - Never type into B or H-S: they are formulas, pre-filled down to row 60.
-- Each Sunday: make sure there is a row for the analysis week and for the current week (add the next Monday in column A if missing). Fill D-G for the analysis week from the Pinterest export (account totals for those 7 days); if there is no export, use Buffer aggregated metrics for the channel and write "Buffer only, system pins" in W. Set C to `Final` for the analysis week, `Partial` for a week still maturing. A week can be refreshed the next Sunday (data keeps arriving); say so in W.
+- Each Sunday: make sure there is a row for the analysis week and for the current week (add the next Monday in column A if missing). Fill D-G for the analysis week following the data rules above (D from the daily CSV rows Monday-Sunday, E-G from the Monday-Sunday screenshot); if there is no export, use Buffer aggregated metrics for the channel and write "Buffer only, system pins" in W. Set C to `Final` for the analysis week, `Partial` for a week still maturing. A week can be refreshed the next Sunday (data keeps arriving); say so in W.
 - Row 2 (23-29 Nov) is the baseline before the system: fill D-G from the export if it covers those days.
 - Charts 1266621249 (Impressions per week) and 1471961795 (Outbound clicks per week) read the chart data block `Dashboard!B67:D126`. Google drops a chart series while its column has no number, so after filling D-G the first time, re-apply the series with `updateChartSpec`: same spec as now, plus series `{sheetId 5, rows 66-126, column index 2}` (impressions, LINE) and `{sheetId 5, rows 66-126, column index 3}` (clicks, COLUMN), headerCount 1. Check with get_spreadsheet that both charts have a series.
 
