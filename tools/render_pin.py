@@ -148,20 +148,46 @@ SCREEN_CTA_DEFAULT = {"app": "Try the free demo", "page": "See every page inside
 
 def screen_canvas(src):
     """Return (mode, pin-space grayscale image) for a screen image.
-    fill  : 2:3 app screens fill the whole pin
-    page  : 3:4 planner pages are shown at full width from the top (nothing cropped), with a 167 px band below
-    frame : landscape pages are shown whole on a blurred copy (cannot fill a 2:3 pin)"""
+    Every screen fills the whole pin (mode fill):
+    2:3 app screens  : scaled to cover, top aligned
+    3:4 planner pages: scaled to the pin height, the side with the least content is cropped
+    landscape pages  : the clearest part of the page at full height, cut at a gap"""
     from PIL import Image as _I
     im = _I.open(os.path.join(ROOT, "assets", src)).convert("L")
     w, h = im.size
     if 1.3 <= h / w < 1.45:
-        return "page", None   # 3:4 planner page: full width at the top, free band below for the label or call to action
+        # 3:4 planner page: fills the whole pin too (changed 2026-12-14). Scaled to the pin height, the page is
+        # ~12% wider than the pin, so we crop the sides where the page has the least content (tabs, margins).
+        import numpy as np
+        from PIL import ImageFilter
+        sc = H / h
+        im = im.resize((round(w * sc), H))
+        ex = im.width - W
+        e = (np.asarray(im.filter(ImageFilter.FIND_EDGES)) > 30).sum(0)
+        cs = np.concatenate([[0], e.cumsum()])
+        best = min(range(0, ex + 1, 2), key=lambda l: cs[l] + (cs[-1] - cs[l + W]) + 0.001 * abs(l - ex / 2))
+        screen_canvas.offset = (best, im.width)
+        return "fill", im.crop((best, 0, best + W, H))
     if h / w >= 1.45:
         sc = max(W / w, H / h)
         im = im.resize((round(w * sc), round(h * sc)))
         l = (im.width - W) // 2
+        screen_canvas.offset = None
         return "fill", im.crop((l, 0, l + W, H))
-    return "frame", None
+    # landscape page (room planners): fill the pin with the most detailed part of the page, at full height
+    import numpy as np
+    from PIL import ImageFilter
+    sc = H / h
+    im = im.resize((round(w * sc), H))
+    ex = im.width - W
+    e = (np.asarray(im.filter(ImageFilter.FIND_EDGES)) > 30).sum(0)
+    cs = np.concatenate([[0], e.cumsum()])
+    # cut where the page has a gap (no text cut in half), starting from the left (titles) when it is a tie
+    def cut(c):
+        return 0 if c <= 0 or c >= im.width else cs[min(c + 14, im.width)] - cs[max(c - 14, 0)]
+    best = min(range(0, ex + 1, 4), key=lambda l: cut(l) + cut(l + W) + 0.02 * l)
+    screen_canvas.offset = (best, im.width)
+    return "fill", im.crop((best, 0, best + W, H))
 
 
 def find_spot(gray, bw, bh, y_min=170, prefer_low=True, thr=38):
@@ -234,7 +260,11 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
                     f'<span class="sub">{html.escape(cta_sub)}</span></div>')
         spec["_placement"] = "frame"
     else:
-        media = f'<img class="full" src="{img_uri(src)}">'
+        off = getattr(screen_canvas, "offset", None)
+        if off:
+            media = f'<img src="{img_uri(src)}" style="position:absolute;top:0;left:{-off[0]}px;width:{off[1]}px;height:{H}px">'
+        else:
+            media = f'<img class="full" src="{img_uri(src)}">'
         if cta:
             # The screen always fills the whole pin. The call to action is a compact sticker:
             # 1) on a truly empty area (faint edges count, 20 px clear margin), else
@@ -254,13 +284,16 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
                         f'<div class="cta" style="left:{(W-SW)//2}px;bottom:34px;width:{SW}px;height:{SH}px;gap:9px;border-radius:26px">{sticker}</div>')
                 spec["_placement"] = f"sticker on bottom fade (busy {busy:.3f})"
         else:
-            x, y, busy = find_spot(gray, LW, LH, y_min=900)
-            if busy <= 0.02:
+            x, y, busy = find_spot(gray, LW + 40, LH + 40, y_min=900, thr=18)
+            x, y = x + 20, y + 20
+            if busy <= 0.004:
                 over = f'<div class="tag" style="left:{x + LW//2}px;top:{y}px;transform:translateX(-50%)"><b>{html.escape(label)}</b>· © Syncoria</div>'
                 spec["_placement"] = f"label on empty area x{x} y{y} ({busy:.3f})"
             else:
-                over = f'<div class="tag" style="left:50%;transform:translateX(-50%);bottom:30px"><b>{html.escape(label)}</b>· © Syncoria</div>'
-                spec["_placement"] = f"label at the bottom (busy {busy:.3f})"
+                over = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:170px;'
+                        f'background:linear-gradient(to bottom,{p["bg"]}00 0%,{p["bg"]}e6 55%,{p["bg"]} 85%)"></div>'
+                        f'<div class="tag" style="left:50%;transform:translateX(-50%);bottom:30px"><b>{html.escape(label)}</b>· © Syncoria</div>')
+                spec["_placement"] = f"label on bottom fade (busy {busy:.3f})"
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{media}{over}<script>window.layoutPin=function(){{}}</script></body></html>'
 
 
