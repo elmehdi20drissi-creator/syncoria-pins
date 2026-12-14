@@ -376,6 +376,400 @@
    }
   ]
  },
+ "balance-planner": {
+  "product": "Balance Planner 2027",
+  "images": [
+   {
+    "file": "balance-planner/screen-page-0001.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0002.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0003.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0004.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0005.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0006.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0007.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0008.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0009.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0010.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0011.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0012.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0013.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0014.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0015.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0016.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0017.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0018.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0019.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0053.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0087.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0121.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0155.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0189.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0223.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0257.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0291.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0325.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0359.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0393.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0427.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner/screen-page-0461.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   }
+  ]
+ },
+ "balance-planner-notebook": {
+  "product": "Balance Planner 2027",
+  "images": [
+   {
+    "file": "balance-planner-notebook/screen-page-0001.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0002.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0003.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0004.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0005.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0006.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0007.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0008.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0009.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0010.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0011.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0012.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0013.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0014.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0015.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0016.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0017.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0018.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0019.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0053.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0087.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0121.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0155.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0189.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0223.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0257.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0291.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0325.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0359.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0393.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0427.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "file": "balance-planner-notebook/screen-page-0461.jpg",
+    "kind": "screen-page",
+    "w": 1125,
+    "h": 1500
+   }
+  ]
+ },
  "calm-adhd-planner": {
   "product": "Calm ADHD Planner 2027",
   "images": [

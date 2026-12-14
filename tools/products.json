@@ -32,5 +32,7 @@
   "lamplit": {"name": "Lamplit", "sub": "Cozy life planner app", "bg": "#F6F1EA", "bg2": "#E8DDF0", "accent": "#26355A", "ink": "#26355A", "focus": "right", "cta": "Try the free demo", "screen_cta": "Try the free demo"},
   "lamplit-night": {"name": "Lamplit", "sub": "Night mode", "bg": "#1B2440", "bg2": "#2A3558", "accent": "#F2C66D", "ink": "#F3EEE6", "dark": true, "focus": "right", "cta": "Try the free demo", "screen_cta": "Try the free demo"},
   "pastel-pop-planner": {"name": "Pastel Pop Planner", "sub": "ADHD planner app", "bg": "#FFF6D6", "bg2": "#FFE59A", "accent": "#5B4BC4", "ink": "#26213F", "focus": "right", "cta": "Try the free demo", "screen_cta": "Try the free demo"},
-  "little-reset": {"name": "Little Reset", "sub": "ADHD cleaning app", "bg": "#EAF4FF", "bg2": "#C9E2FF", "accent": "#2D6CC0", "ink": "#111111", "focus": "right", "cta": "Try the free demo", "screen_cta": "Try the free demo"}
+  "little-reset": {"name": "Little Reset", "sub": "ADHD cleaning app", "bg": "#EAF4FF", "bg2": "#C9E2FF", "accent": "#2D6CC0", "ink": "#111111", "focus": "right", "cta": "Try the free demo", "screen_cta": "Try the free demo"},
+  "balance-planner": {"name": "Balance Planner 2027", "sub": "Work and home digital planner", "bg": "#F7F1E6", "bg2": "#F2DFC0", "accent": "#2D3A5C", "ink": "#2D3A5C", "focus": "center", "cta": "For GoodNotes & Notability", "screen_cta": "See every page inside"},
+  "balance-planner-notebook": {"name": "Balance Planner 2027", "sub": "Grid notebook edition", "bg": "#F4F2EC", "bg2": "#F3E58F", "accent": "#E5483A", "ink": "#1E1E1E", "focus": "center", "cta": "For GoodNotes & Notability", "screen_cta": "See every page inside"}
 }
