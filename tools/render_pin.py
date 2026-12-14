@@ -280,7 +280,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
                 spec["_placement"] = f"sticker on empty area x{x} y{y} ({busy:.3f})"
             else:
                 over = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:300px;'
-                        f'background:linear-gradient(to bottom,{p["bg"]}00 0%,{p["bg"]}{"e6" if is_app else "b8"} 45%,{p["bg"]}{"ff" if is_app else "d9"} 75%)"></div>'
+                        f'background:linear-gradient(to bottom,{p["bg"]}00 0%,{p["bg"]}b8 45%,{p["bg"]}d9 75%)"></div>'
                         f'<div class="cta" style="left:{(W-SW)//2}px;bottom:34px;width:{SW}px;height:{SH}px;gap:9px;border-radius:26px">{sticker}</div>')
                 spec["_placement"] = f"sticker on bottom fade (busy {busy:.3f})"
         else:
