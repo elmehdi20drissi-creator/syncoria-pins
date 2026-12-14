@@ -6,7 +6,8 @@ Spec keys:
   slug      product folder in assets/ (theme comes from tools/products.json)
   layout    screen | screen-cta | card | zoom | collage | tips
             (screen = one real app screen or planner page filling the pin, small label on an empty area;
-             screen-cta = the same plus a call-to-action card placed on the emptiest area so it hides no content)
+             screen-cta = the same full screen plus a compact call-to-action sticker: on a truly empty area, else on a soft
+                         fade at the bottom of the screen; the screen is never shrunk)
   images    list of image paths relative to assets/ (1 for card/zoom/tips, 2 for collage)
   kicker    short label above the headline
   headline  2 lines max; wrap words in *stars* for the italic accent color
@@ -235,20 +236,23 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
     else:
         media = f'<img class="full" src="{img_uri(src)}">'
         if cta:
-            # strict test for the call to action: faint edges count too, with a 24 px clear margin around the card,
-            # so it never covers a title, a number or a card edge. Otherwise it goes in the band below the screen.
-            M = 24
-            x, y, busy = find_spot(gray, CW + 2 * M, CH + 2 * M, thr=18)
+            # The screen always fills the whole pin. The call to action is a compact sticker:
+            # 1) on a truly empty area (faint edges count, 20 px clear margin), else
+            # 2) on a soft fade at the bottom of the screen (the screen stays full-bleed, only its last
+            #    ~16% fades into the product colour), so it never hides a title or a number.
+            SW, SH, M = 500, 128, 20
+            sticker = (f'<span class="btn" style="font-size:31px;padding:15px 34px">{html.escape(cta_text)} →</span>'
+                       f'<span class="sub" style="font-size:18px">{html.escape(cta_sub)}</span>')
+            x, y, busy = find_spot(gray, SW + 2 * M, SH + 2 * M, y_min=380, thr=18)
             x, y = x + M, y + M
             if busy <= 0.004:
-                over = (f'<div class="cta" style="left:{x}px;top:{y}px"><span class="btn">{html.escape(cta_text)} →</span>'
-                        f'<span class="sub">{html.escape(cta_sub)}</span></div>')
-                spec["_placement"] = f"empty area x{x} y{y} ({busy:.3f})"
+                over = f'<div class="cta" style="left:{x}px;top:{y}px;width:{SW}px;height:{SH}px;gap:9px;border-radius:26px">{sticker}</div>'
+                spec["_placement"] = f"sticker on empty area x{x} y{y} ({busy:.3f})"
             else:
-                media = f'<img class="shrunk" src="{img_uri(src)}">'
-                over = (f'<div class="cta" style="left:{(W-CW)//2}px;bottom:26px"><span class="btn">{html.escape(cta_text)} →</span>'
-                        f'<span class="sub">{html.escape(cta_sub)}</span></div>')
-                spec["_placement"] = f"band below the screen (busy {busy:.3f})"
+                over = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:300px;'
+                        f'background:linear-gradient(to bottom,{p["bg"]}00 0%,{p["bg"]}e6 45%,{p["bg"]} 75%)"></div>'
+                        f'<div class="cta" style="left:{(W-SW)//2}px;bottom:34px;width:{SW}px;height:{SH}px;gap:9px;border-radius:26px">{sticker}</div>')
+                spec["_placement"] = f"sticker on bottom fade (busy {busy:.3f})"
         else:
             x, y, busy = find_spot(gray, LW, LH, y_min=900)
             if busy <= 0.02:
