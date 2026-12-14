@@ -163,12 +163,12 @@ def screen_canvas(src):
     return "frame", None
 
 
-def find_spot(gray, bw, bh, y_min=170, prefer_low=True):
+def find_spot(gray, bw, bh, y_min=170, prefer_low=True, thr=38):
     """Find the emptiest bw x bh box in the pin (few edges = no text or icons to hide).
     Returns (x, y, busy) where busy is the share of edge pixels inside the box."""
     import numpy as np
     from PIL import ImageFilter
-    e = np.asarray(gray.filter(ImageFilter.FIND_EDGES)) > 38
+    e = np.asarray(gray.filter(ImageFilter.FIND_EDGES)) > thr
     ii = np.pad(e.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     best = None
     for y in range(y_min, H - bh - 16, 8):
@@ -235,8 +235,12 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
     else:
         media = f'<img class="full" src="{img_uri(src)}">'
         if cta:
-            x, y, busy = find_spot(gray, CW, CH)
-            if busy <= 0.02:
+            # strict test for the call to action: faint edges count too, with a 24 px clear margin around the card,
+            # so it never covers a title, a number or a card edge. Otherwise it goes in the band below the screen.
+            M = 24
+            x, y, busy = find_spot(gray, CW + 2 * M, CH + 2 * M, thr=18)
+            x, y = x + M, y + M
+            if busy <= 0.004:
                 over = (f'<div class="cta" style="left:{x}px;top:{y}px"><span class="btn">{html.escape(cta_text)} →</span>'
                         f'<span class="sub">{html.escape(cta_sub)}</span></div>')
                 spec["_placement"] = f"empty area x{x} y{y} ({busy:.3f})"
