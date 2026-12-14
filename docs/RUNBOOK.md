@@ -19,17 +19,20 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
 
 ## Daily run (pins)
 1. Read the Sheet: `Products` (Live rows), `Boards`, `Strategy`, and the last 60 rows of `Pin log`.
-2. Plan today's pins. Default (unless `Strategy` says otherwise): 4 pins = 2 Full screen + 2 Designed.
-   - Product choice: weight by Priority (1 > 2 > 3) and by the Strategy focus list. No product twice on the same day. Prefer products with no pin in the last 2 days. Several editions of one product (Glow Era Blush/Sage...) count as one product for this rule.
-   - Full screen pin: layout `screen`, image of kind `screen-app` or `screen-page`.
-   - Designed pin: rotate layouts `card`, `zoom`, `collage`, `tips` (use the one least used in the last 7 days). card/zoom/collage use `listing` images; tips uses any image and 3 to 5 genuinely useful tips.
-   - Never reuse a source image used in the last 30 days (Pin log column H).
-3. LOOK at each candidate source image before using it (open the file). Skip images that are mostly empty, show a popup, or are a cover with little content (one cover per product per month is fine).
-4. Write a JSON spec per pin and render: `python3 tools/render_pin.py spec.json`. Output: `pins/YYYY-MM-DD/<slug>-<layout>-<n>.jpg`. Then LOOK at every rendered pin. Fix and re-render if text is cut, overlaps, or the image is cropped badly.
+2. Plan today's pins (changed 2026-12-14 at El Mehdi's request). Default (unless `Strategy` says otherwise): 10 pins a day, ALL full screen (one real app screen or planner page filling the whole pin): 5 with a call to action (layout `screen-cta`) + 5 without (layout `screen`, small label only). No designed pins (card/zoom/collage/tips) unless `Strategy` asks again.
+   - Touch many products: every Live product that has `screen-app` or `screen-page` images is a candidate, web apps AND PDF planners (Calm ADHD, Calm, Academia, Glow Up, Clean Home editions, Matcha Room, Lavender Room). Aim for 8 to 10 different products a day. Focus products (Strategy) may get 2 pins a day, only as 2 different editions or themes (Glow Era Blush + Sage, Classly + Berry, Second Brain Quest + Blossom, Clean Home Fresh Linen + Lavender...). Otherwise one pin per product per day.
+   - No repetition: never reuse a source image used in the last 30 days (Pin log column H); never the same product + edition on two days in a row when another edition exists; never the same screen type (habits, budget, week, home...) twice on the same day; rotate editions/themes across days.
+   - Weight by Priority (1 > 2 > 3) and the Strategy focus list, then prefer products with the fewest pins in the last 7 days.
+   - Products with no screen images yet (Penny Garden, Lamplit, Pastel Pop, Life Planner sheets, Stoneme): skip them and list them in the final message. New screens are captured from the demos with `tools/capture_app_screens.py` (needs the demo sources and access to the demo sites, which the scheduled run does not have).
+   - Split between the two layouts: use `screen-cta` for screens that have a calm empty area (lots of white space, a short page, a planner page: planner pages always get the button in the band below the page) and `screen` for dense screens that fill the whole pin.
+3. LOOK at each candidate source image before using it (open the file). Skip images that show a popup or demo banner, or are a cover with little content (one cover per product per month is fine).
+4. Write a JSON spec per pin and render: `python3 tools/render_pin.py spec.json`. Output: `pins/YYYY-MM-DD/<slug>-<layout>-<n>.jpg`.
+   - `screen-cta`: the button text comes from `screen_cta` in `tools/products.json` (web apps with a demo "Try the free demo", PDF planners "See every page inside", others "See how it works"); you may override it with `cta`, but NEVER mention Etsy (the renderer refuses it). The renderer prints where it put the button: "empty area" or "page: ... band below the page" are fine. If it prints "band below the screen", the screen had no empty area and was shrunk: use that screen as a plain `screen` pin instead and pick another screen for the call to action.
+   - Then LOOK at every rendered pin. The button must be fully visible and cover no text, chart, photo or button of the screen; nothing may be cut. Fix (another screen, or `cta` text) and re-render if not.
 5. Commit and push (`git -c push.negotiate=true push`). Check each image URL returns 200 with curl before sending it to Buffer.
 6. Write the copy (English):
    - Title: max 100 characters, main keyword first, taken from the product's "Pin angles and keywords".
-   - Description: 2 or 3 natural sentences, a clear benefit, a call to action ("Try the free demo" only if the product has a demo link; otherwise "Shop on Etsy" / "Instant download"), then 4 to 6 hashtags. Max 450 characters in total.
+   - Description: 2 or 3 natural sentences, a clear benefit, a call to action ("Try the free demo" only if the product has a demo link; otherwise "See every page" / "Instant download"), then 4 to 6 hashtags. Max 450 characters in total.
    - Alt text: what the image shows, plainly.
    - ADHD products: planning and organisation wording only. Never "treat", "cure", "symptoms", "therapy", or medical claims.
    - Vary wording: do not reuse a title from the last 30 days.
@@ -40,7 +43,7 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
    - Titles and descriptions can still promise the free demo for products that have one (the store page shows it). End the call to action with "See it on Syncoria" or "Try the free demo" rather than "get it on Etsy".
 9. Send to Buffer with create_post: channelId above, schedulingType `automatic`, metadata.pinterest {boardServiceId, title, url}, assets [{image: {url, metadata: {altText}}}], text = description.
    - If `Strategy` publishing mode is `draft`: saveToDraft true.
-   - If it is `auto`: no saveToDraft, mode `addToQueue` (Buffer's 4 daily times).
+   - If it is `auto`: no saveToDraft, mode `addToQueue` (Buffer's daily times; with 10 pins a day Buffer needs 10 daily times, or the queue grows: if `get_channel` shows fewer than 10 times a day, say so in the final message).
 10. Append one row per pin to `Pin log` (Date written as text 'YYYY-MM-DD, Status Draft or Queued).
 11. Final message (it is emailed): one line per pin (product, format/layout, title, image URL), anything skipped or failed, and what the person has to do (approve drafts in Buffer if in draft mode).
 

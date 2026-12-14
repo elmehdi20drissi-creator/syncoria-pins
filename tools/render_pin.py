@@ -4,14 +4,17 @@ Usage: python tools/render_pin.py spec.json [spec2.json ...]
 
 Spec keys:
   slug      product folder in assets/ (theme comes from tools/products.json)
-  layout    screen | card | zoom | collage | tips
-            (screen = one real app screen or planner page, full bleed, small label only)
+  layout    screen | screen-cta | card | zoom | collage | tips
+            (screen = one real app screen or planner page filling the pin, small label on an empty area;
+             screen-cta = the same plus a call-to-action card placed on the emptiest area so it hides no content)
   images    list of image paths relative to assets/ (1 for card/zoom/tips, 2 for collage)
   kicker    short label above the headline
   headline  2 lines max; wrap words in *stars* for the italic accent color
   chips     up to 3 short benefits (card, zoom, collage)
   tips      3 to 5 short tips (tips layout)
-  cta       optional, overrides the product's default call to action
+  cta       optional, overrides the product's default call to action (screen-cta: never mention Etsy)
+  cta_sub   screen-cta only: small line under the button (default: product name and subtitle)
+  label     screen only: small label text (default: product name)
   out       output path for the .jpg
 """
 import base64, json, os, sys, html, re
@@ -47,7 +50,7 @@ def headline_html(text):
 
 def build(spec):
     p = PRODUCTS[spec["slug"]]
-    if spec["layout"] == "screen":
+    if spec["layout"] in ("screen", "screen-cta"):
         return build_screen(spec, p)
     dark = p.get("dark", False)
     card_bg = "#232B45" if dark else "#FFFFFF"
@@ -139,28 +142,118 @@ if(lay==='tips'){
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{blobs}{top}{body}{cta_html}{foot}<script>{script}</script></body></html>'
 
 
-def build_screen(spec, p):
-    """Full-bleed real screen: the page fills the pin, with only a small label."""
+SCREEN_CTA_DEFAULT = {"app": "Try the free demo", "page": "See every page inside"}
+
+
+def screen_canvas(src):
+    """Return (mode, pin-space grayscale image) for a screen image.
+    fill  : 2:3 app screens fill the whole pin
+    page  : 3:4 planner pages are shown at full width from the top (nothing cropped), with a 167 px band below
+    frame : landscape pages are shown whole on a blurred copy (cannot fill a 2:3 pin)"""
     from PIL import Image as _I
+    im = _I.open(os.path.join(ROOT, "assets", src)).convert("L")
+    w, h = im.size
+    if 1.3 <= h / w < 1.45:
+        return "page", None   # 3:4 planner page: full width at the top, free band below for the label or call to action
+    if h / w >= 1.45:
+        sc = max(W / w, H / h)
+        im = im.resize((round(w * sc), round(h * sc)))
+        l = (im.width - W) // 2
+        return "fill", im.crop((l, 0, l + W, H))
+    return "frame", None
+
+
+def find_spot(gray, bw, bh, y_min=170, prefer_low=True):
+    """Find the emptiest bw x bh box in the pin (few edges = no text or icons to hide).
+    Returns (x, y, busy) where busy is the share of edge pixels inside the box."""
+    import numpy as np
+    from PIL import ImageFilter
+    e = np.asarray(gray.filter(ImageFilter.FIND_EDGES)) > 38
+    ii = np.pad(e.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    best = None
+    for y in range(y_min, H - bh - 16, 8):
+        for x in range(16, W - bw - 16, 8):
+            n = ii[y + bh, x + bw] - ii[y, x + bw] - ii[y + bh, x] + ii[y, x]
+            busy = n / (bw * bh)
+            score = busy - (0.004 * y / H if prefer_low else 0) + 0.004 * abs(x + bw / 2 - W / 2) / (W / 2)
+            if best is None or score < best[0]:
+                best = (score, x, y, busy)
+    return best[1], best[2], best[3]
+
+
+def build_screen(spec, p):
+    """Full-bleed real screen.
+    layout screen     : the screen fills the pin, small product label placed on an empty area.
+    layout screen-cta : same, plus a call-to-action card placed on the emptiest area of the screen, so it hides
+                        no content. If the screen has no empty area, the screen is shown slightly smaller on the
+                        product colour and the card sits in the free band below it. Never the word Etsy."""
     src = spec["images"][0]
-    w, h = _I.open(os.path.join(ROOT, "assets", src)).size
-    portrait = h / w >= 1.45  # real 2:3 app screens fill the pin; 3:4 or landscape pages are shown whole
+    mode, gray = screen_canvas(src)
+    cta = spec["layout"] == "screen-cta"
     label = spec.get("label") or p["name"]
+    accent = p["accent"] if not p.get("dark") else "#8A6A1F"
+    is_app = "screen-app" in src
+    cta_text = spec.get("cta") or p.get("screen_cta") or SCREEN_CTA_DEFAULT["app" if is_app else "page"]
+    if "etsy" in cta_text.lower():
+        raise ValueError("screen call to action must not mention Etsy: " + cta_text)
+    cta_sub = spec.get("cta_sub") or (p["name"] + " · " + p["sub"])
+    CW, CH = 660, 176   # call-to-action card
+    LW, LH = 560, 64    # small label
     css = f"""{FONTS}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
 .bgimg{{position:absolute;inset:-40px;background:url('{img_uri(src)}') center/cover;filter:blur(28px) saturate(1.1);opacity:.55}}
 .full{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}}
 .page{{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);max-width:920px;max-height:1330px;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.25)}}
-.tag{{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;background:rgba(255,255,255,.92);color:#2a2a2a;font:800 24px 'NU';padding:12px 26px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}}
-.tag b{{color:{p['accent'] if not p.get('dark') else '#8A6A1F'}}}
+.shrunk{{position:absolute;left:50%;top:26px;transform:translateX(-50%);height:{H-26-CH-52}px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.18)}}
+.tag{{position:absolute;background:rgba(255,255,255,.94);color:#2a2a2a;font:800 24px/1 'NU';height:{LH}px;display:flex;align-items:center;justify-content:center;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.16);white-space:nowrap;padding:0 26px}}
+.tag b{{color:{accent};margin-right:8px}}
+.cta{{position:absolute;width:{CW}px;height:{CH}px;background:#fff;border-radius:30px;box-shadow:0 18px 44px rgba(0,0,0,.22);border:3px solid {p['accent']};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}}
+.cta .btn{{background:{p['accent'] if not p.get('dark') else p['bg']};color:{'#fff' if not p.get('dark') else p['accent']};font:800 38px/1 'NU';padding:20px 40px;border-radius:50px;white-space:nowrap}}
+.cta .sub{{font:800 21px/1 'NU';color:{p['ink'] if not p.get('dark') else p['bg']};opacity:.8;letter-spacing:.02em;white-space:nowrap}}
 """
-    if portrait:
-        media = f'<img class="full" src="{img_uri(src)}">'
-    else:
+    over = ""
+    if mode == "page":
+        ph = round(W * 4 / 3)   # 1333
+        band = H - ph
+        media = f'<img src="{img_uri(src)}" style="position:absolute;left:0;top:0;width:{W}px;height:{ph}px;object-fit:cover;object-position:top center;box-shadow:0 10px 30px rgba(0,0,0,.12)">'
+        if cta:
+            ch = 136
+            over = (f'<div class="cta" style="left:{(W-CW)//2}px;top:{ph + (band-ch)//2}px;height:{ch}px;gap:9px"><span class="btn" style="font-size:33px;padding:15px 36px">{html.escape(cta_text)} →</span>'
+                    f'<span class="sub" style="font-size:19px">{html.escape(cta_sub)}</span></div>')
+            spec["_placement"] = "page: call to action in the band below the page"
+        else:
+            over = f'<div class="tag" style="left:50%;transform:translateX(-50%);top:{ph + (band-LH)//2}px"><b>{html.escape(label)}</b>· © Syncoria</div>'
+            spec["_placement"] = "page: label in the band below the page"
+    elif mode == "frame":
         media = f'<div class="bgimg"></div><img class="page" src="{img_uri(src)}">'
-    tag = f'<div class="tag"><b>{html.escape(label)}</b> · © Syncoria</div>'
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{media}{tag}<script>window.layoutPin=function(){{}}</script></body></html>'
+        over = f'<div class="tag" style="left:50%;transform:translateX(-50%);bottom:34px"><b>{html.escape(label)}</b>· © Syncoria</div>'
+        if cta:
+            over = (f'<div class="cta" style="left:{(W-CW)//2}px;bottom:28px"><span class="btn">{html.escape(cta_text)} →</span>'
+                    f'<span class="sub">{html.escape(cta_sub)}</span></div>')
+        spec["_placement"] = "frame"
+    else:
+        media = f'<img class="full" src="{img_uri(src)}">'
+        if cta:
+            x, y, busy = find_spot(gray, CW, CH)
+            if busy <= 0.02:
+                over = (f'<div class="cta" style="left:{x}px;top:{y}px"><span class="btn">{html.escape(cta_text)} →</span>'
+                        f'<span class="sub">{html.escape(cta_sub)}</span></div>')
+                spec["_placement"] = f"empty area x{x} y{y} ({busy:.3f})"
+            else:
+                media = f'<img class="shrunk" src="{img_uri(src)}">'
+                over = (f'<div class="cta" style="left:{(W-CW)//2}px;bottom:26px"><span class="btn">{html.escape(cta_text)} →</span>'
+                        f'<span class="sub">{html.escape(cta_sub)}</span></div>')
+                spec["_placement"] = f"band below the screen (busy {busy:.3f})"
+        else:
+            x, y, busy = find_spot(gray, LW, LH, y_min=900)
+            if busy <= 0.02:
+                over = f'<div class="tag" style="left:{x + LW//2}px;top:{y}px;transform:translateX(-50%)"><b>{html.escape(label)}</b>· © Syncoria</div>'
+                spec["_placement"] = f"label on empty area x{x} y{y} ({busy:.3f})"
+            else:
+                over = f'<div class="tag" style="left:50%;transform:translateX(-50%);bottom:30px"><b>{html.escape(label)}</b>· © Syncoria</div>'
+                spec["_placement"] = f"label at the bottom (busy {busy:.3f})"
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{media}{over}<script>window.layoutPin=function(){{}}</script></body></html>'
 
 
 def render(specs):
@@ -177,7 +270,7 @@ def render(specs):
             pg.wait_for_timeout(150)
             pg.screenshot(path=spec["out"], type="jpeg", quality=88)
             os.remove(tmp)
-            print("rendered", spec["out"])
+            print("rendered", spec["out"], spec.get("_placement", ""))
         b.close()
 
 
