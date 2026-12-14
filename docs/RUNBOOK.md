@@ -4,7 +4,7 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
 
 ## Fixed references
 - Google Sheet "Syncoria Pinterest Product Library": `1xMO6miZOXlsrYEAZtyaiU5UF4gYZ6bGEq-PcP9YUwH4`
-  - `Products` tab: one row per product. Use only rows with Status = `Live`. Columns: Product, Edition, Type, Status, Etsy listing link, Public demo link, Pinterest boards, Pin angles and keywords, Theme, Priority (1 high to 3 low), Notes, Asset folder.
+  - `Products` tab: one row per product. Use only rows with Status = `Live`. Columns: Product, Edition, Type, Status, Etsy listing link, Public demo link, Pinterest boards, Pin angles and keywords, Theme, Priority (1 high to 3 low), Notes, Asset folder, Syncoria store page (column M, the pin link).
   - `Boards` tab: board name -> Buffer board ID (`boardServiceId`). Never use a board marked No (Cars).
   - `Pin log` tab: one row per pin. Columns A-S: Date, Pin ID, Product, Asset folder, Format, Layout, Angle / keyword, Source image, Board, Title, Description, Link, Image URL, Buffer post ID, Status, Impressions, Saves, Outbound clicks, Notes.
   - `Strategy` tab: settings (publishing mode, daily mix, focus) and the weekly notes. Follow it.
@@ -34,8 +34,10 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
    - ADHD products: planning and organisation wording only. Never "treat", "cure", "symptoms", "therapy", or medical claims.
    - Vary wording: do not reuse a title from the last 30 days.
 7. Board: from the product's "Pinterest boards" list, pick the board least used for that product in the last 10 pins. Get its Buffer board ID from the `Boards` tab.
-8. Link: the product's Etsy listing link (column E).
-   - If a pin ever links to a demo (only once El Mehdi approves the demo-link test, see Action plan), take the demo link from column F and add the Pinterest tag: `?src=pinterest`, or `&src=pinterest` if the link already has a `?` (for example `?theme=sage&src=pinterest`). Never put the tag in the sheet itself: the sheet keeps the plain links, which the Etsy listings also use.
+8. Link (changed 2026-12-14 at El Mehdi's request): the product's page on the Syncoria store, column M of `Products` (for example `https://www.syncoria.store/products/glow-era-2027-life-planner-app/`). That page shows the product details, the free demo (when there is one) and the Etsy link, so visitors choose. Add the Pinterest tag `?src=pinterest` (or `&src=pinterest` if the link already has a `?`) in the pin only; the sheet keeps the plain link.
+   - If column M is empty (for example Lavender Room, which has no store page yet), fall back to the Etsy listing link (column E), with no tag, and say so in the final message.
+   - Never link a pin straight to a demo or to an app link.
+   - Titles and descriptions can still promise the free demo for products that have one (the store page shows it). End the call to action with "See it on Syncoria" or "Try the free demo" rather than "get it on Etsy".
 9. Send to Buffer with create_post: channelId above, schedulingType `automatic`, metadata.pinterest {boardServiceId, title, url}, assets [{image: {url, metadata: {altText}}}], text = description.
    - If `Strategy` publishing mode is `draft`: saveToDraft true.
    - If it is `auto`: no saveToDraft, mode `addToQueue` (Buffer's 4 daily times).
