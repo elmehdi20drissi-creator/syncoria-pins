@@ -40,6 +40,7 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
    - Vary wording: do not reuse a title from the last 30 days.
 7. Board: from the product's "Pinterest boards" list, pick the board least used for that product in the last 10 pins. Get its Buffer board ID from the `Boards` tab.
 8. Link (changed 2026-12-14 evening at El Mehdi's request): MIX the two links, for every product (web apps and PDF planners): about half of the day's pins link to the product's Etsy listing (`Products` column E) and half to its Syncoria store page (column M). Alternate inside the day (pin 1 Etsy, pin 2 store, pin 3 Etsy...) and start the next day with the other one, so each product gets both over time.
+   - Etsy links (changed 2026-12-16, Etsy Share & Save) are always `https://syncoria.etsy.com/listing/<id>`, exactly as column E has them: no slug, no `www.etsy.com`, no tag. Etsy credits sales from these links and shows their clicks and orders. If an older row still has a `www.etsy.com/listing/<id>/...` link, convert it to this format.
    - Store links get the Pinterest tag `?src=pinterest` (or `&src=pinterest` if the link already has a `?`) in the pin only; the sheet keeps the plain link. Etsy links stay plain (no tag).
    - If column M is empty (for example Lavender Room), use the Etsy link for that pin and say so in the final message. If column E is empty, use the store link.
    - Write the link type in `Pin log` Notes: `link: etsy` or `link: store`. The weekly report compares outbound clicks (and Etsy visits from Pinterest) by link type.
