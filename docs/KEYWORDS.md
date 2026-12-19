@@ -63,3 +63,8 @@ Index 0-100 = share of all searches that week, relative to the keyword's own pea
 
 ## Still to collect
 Etsy Search Analytics (Shop Manager > Marketing > Search analytics). Optional: notion alternative.
+
+## How pins use this (2026-12-19)
+Each Live product's "Pin angles and keywords" (Products tab, column H) now lists real search phrases from this file, January searches first.
+The daily task takes the title's opening phrase from that list (RUNBOOK step 6).
+Seasonality from Trends: digital planner, budget planner and cleaning schedule peak late Dec to early Jan; teacher planner peaks May to July (Classly push then).

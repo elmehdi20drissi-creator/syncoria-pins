@@ -34,6 +34,7 @@ Everything a run needs is here, in the Google Sheet and in Buffer. Each run star
 5. Commit and push (`git -c push.negotiate=true push`). Check each image URL returns 200 with curl before sending it to Buffer.
 6. Write the copy (English):
    - Title: max 100 characters, main keyword first, taken from the product's "Pin angles and keywords".
+   - Keywords (updated 2026-12-19 from real Pinterest searches, see `docs/KEYWORDS.md`): the phrases in "Pin angles and keywords" are real Pinterest search suggestions. Use them word for word: one as the title's opening phrase, one or two more inside the description. Rotate through the list so each product's phrases all get used over the week. Planner titles always contain "2027" when the product is dated. Never use "budget app" or "planner app" alone (those searches are app designers); say "budget planner app" / "daily planner app". Only say "free" as "free demo", and only for products with a demo link.
    - Description: 2 or 3 natural sentences, a clear benefit, a call to action ("Try the free demo" only if the product has a demo link; otherwise "See every page" / "Instant download"), then 4 to 6 hashtags. Max 450 characters in total.
    - Alt text: what the image shows, plainly.
    - ADHD products: planning and organisation wording only. Never "treat", "cure", "symptoms", "therapy", or medical claims.
