@@ -7403,6 +7403,59 @@
    }
   ]
  },
+ "little-magnets": {
+  "product": "Little Magnets",
+  "images": [
+   {
+    "file": "little-magnets/screen-app-calendar.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-chores-stars.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-home.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-make-them-look-like-you.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-meals-groceries.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-our-family.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-sunday-plan.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "file": "little-magnets/screen-app-today.jpg",
+    "kind": "screen-app",
+    "w": 1000,
+    "h": 1500
+   }
+  ]
+ },
  "little-reset": {
   "product": "Little Reset",
   "images": [

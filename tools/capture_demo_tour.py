@@ -46,6 +46,11 @@ LAMP = [("home", "home"), ("today", "today"), ("planner", "planner"), ("habits",
         ("money", "money"), ("house", "home-chores"), ("care", "self-care"), ("goals", "goals"), ("journal", "journal"),
         ("books", "books"), ("people", "people"), ("sync", "the-sync")]
 RESET = [(p, p) for p in ["today", "week", "rooms", "tools", "progress"]]
+MAGNETS = [("home", "home"), ("today", "today"), ("calendar", "calendar"), ("chores", "chores-stars"), ("meals", "meals-groceries"),
+           ("family", "our-family"), ("sunday", "sunday-plan")]
+# Little Magnets demo only runs on syncoria.store, *.vercel.app or localhost: serve syncoria-store on localhost first
+#   (cd /home/claude/syncoria-store && python3 -m http.server 8766)
+MAGNETS_URL = os.environ.get("MAGNETS_URL", "http://localhost:8766/demo/little-magnets/index.html")
 STOCKP = [("dash", "Dashboard"), ("products", "Products"), ("moves", "Stock in and out"), ("reorder", "Reorder"),
           ("materials", "Materials and recipes"), ("planner", "Production planner"), ("pos", "Purchase orders"),
           ("suppliers", "Suppliers"), ("profit", "Profit and pricing"), ("reports", "Reports"), ("import", "Sales import"),
@@ -68,6 +73,7 @@ JOBS += [
     ("lamplit", f"{STORE}/demo/lamplit/index.html", "?theme=light", "hash", "#/{k}", LAMP, None),
     ("lamplit-night", f"{STORE}/demo/lamplit/index.html", "?theme=night", "hash", "#/{k}", LAMP, None),
     ("little-reset", f"{STORE}/demo/little-reset/index.html", "", "click", "[data-k='{k}']", RESET, ("phone", None)),
+    ("little-magnets", MAGNETS_URL, "?lang=en", "hash", "#{k}", MAGNETS, ("phone", None)),
     ("inventory-tracker", STOCK, "", "click", "[data-a=go][data-v='{k}']", STOCKP, None),
 ]
 for slug, pal in [("penny-garden", "sage"), ("penny-garden-ocean", "ocean"), ("penny-garden-blush", "blush"),
@@ -103,7 +109,7 @@ def shot(pg, path):
 
 def run_job(b, job):
     slug, f, q, kind, sel, pages, theme = job
-    if not os.path.exists(f):
+    if not f.startswith("http") and not os.path.exists(f):
         print("skip", slug, "(no source)", f); return 0
     d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
     if theme and theme[0] == "phone":  # phone layout fills a portrait pin better
@@ -112,7 +118,7 @@ def run_job(b, job):
         pg = b.new_page(viewport={"width": 1100, "height": 1650})
     pg.on("pageerror", lambda e: None)
     pg.on("dialog", lambda dlg: dlg.dismiss())
-    pg.goto("file://" + f + q); pg.wait_for_timeout(2200)
+    pg.goto((f if f.startswith("http") else "file://" + f) + q); pg.wait_for_timeout(2200)
     if theme and theme[0] == "js":
         pg.evaluate("()=>{" + theme[1] + "}"); pg.wait_for_timeout(700)
     elif theme and theme[0] == "penny":
