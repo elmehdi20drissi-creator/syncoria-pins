@@ -15,6 +15,7 @@ Spec keys:
   tips      3 to 5 short tips (tips layout)
   cta       optional, overrides the product's default call to action (screen-cta: never mention Etsy)
   cta_sub   screen-cta only: small line under the button (default: product name and subtitle)
+  place     screen-cta only, optional: "bottom" = always use the soft fade at the bottom of the screen
   label     screen only: small label text (default: product name)
   out       output path for the .jpg
 """
@@ -275,7 +276,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{p['bg']}}}
                        f'<span class="sub" style="font-size:18px">{html.escape(cta_sub)}</span>')
             x, y, busy = find_spot(gray, SW + 2 * M, SH + 2 * M, y_min=380, thr=18)
             x, y = x + M, y + M
-            if busy <= 0.004:
+            if busy <= 0.004 and spec.get("place") != "bottom":
                 over = f'<div class="cta" style="left:{x}px;top:{y}px;width:{SW}px;height:{SH}px;gap:9px;border-radius:26px">{sticker}</div>'
                 spec["_placement"] = f"sticker on empty area x{x} y{y} ({busy:.3f})"
             else:

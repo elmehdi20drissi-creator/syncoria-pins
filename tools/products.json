@@ -409,5 +409,16 @@
   "focus": "right",
   "cta": "Try the free demo",
   "screen_cta": "Try the free demo"
+ },
+ "vanity-hour": {
+  "name": "Vanity Hour",
+  "sub": "Outfit & life planner app",
+  "bg": "#DCE8B9",
+  "bg2": "#F2B8C6",
+  "accent": "#C5162E",
+  "ink": "#17200F",
+  "focus": "center",
+  "cta": "Try the free demo",
+  "screen_cta": "Try the free demo"
  }
 }

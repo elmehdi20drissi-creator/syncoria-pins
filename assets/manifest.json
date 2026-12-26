@@ -9003,5 +9003,118 @@
     "h": 1500
    }
   ]
+ },
+ "vanity-hour": {
+  "product": "Vanity Hour",
+  "images": [
+   {
+    "file": "vanity-hour/screen-app-beauty-shelf.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-big-days.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-closet.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-food.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-graphs.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-home.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-money.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-my-life.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-my-people.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-beauty-shelf.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-big-days.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-closet.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-food.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-home.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-money.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-my-life.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-phone-my-people.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   },
+   {
+    "file": "vanity-hour/screen-app-week.jpg",
+    "kind": "screen-app",
+    "w": 1500,
+    "h": 2250
+   }
+  ]
  }
 }
