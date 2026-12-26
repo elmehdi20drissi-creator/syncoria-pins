@@ -11,9 +11,9 @@ Demo sources (clone the repositories next to syncoria-pins):
   /home/claude/syncoria-store/demo/<app>/index.html
 Inventory tracker (Stocksmith) and Stoneme have no public demo: set STOCK_HTML / STONEME_HTML
 to a local copy if you have one, otherwise those jobs are skipped.
-Output: assets/<slug>/screen-app-<page>.jpg (viewport 1100x1650, or 600x900 at 2x for phone-first apps, resized to 1000x1500).
+Output: assets/<slug>/screen-app-<page>.jpg (2:3, 1200x1800, at the widest screen where the page fills the frame: see fit()).
 """
-import os, re, sys
+import datetime, json, os, re, sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -97,25 +97,89 @@ def slugify(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
+# "Fit" capture (2026-12-26, El Mehdi: every screen must be full of content, no empty lower half).
+# Each page is tried from the widest screen (most content) to the narrowest; we keep the widest one where the content
+# still reaches the bottom of the 2:3 frame. A page that never fills it goes to assets/skip.json (kind "short", never used for pins).
+WIDTHS = [1100, 1000, 900, 820, 760, 700, 640, 580, 520, 470]
+FILL = 0.82          # the label or button sits in the free band at the bottom, and a wider screen shows more (charts, columns)
+OUT_W, OUT_H = 1200, 1800
+BOTTOM = r"""()=>{let b=0;const skip=e=>{for(let x=e;x&&x!==document.body;x=x.parentElement){const c=getComputedStyle(x);
+  if(c.position==='fixed'||c.position==='sticky'||c.visibility==='hidden'||c.opacity==='0'||/^(NAV|ASIDE|FOOTER)$/.test(x.tagName))return true}return false};
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const t=n.nodeValue.trim();if(!t||/©/.test(t)||/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName))continue;
+  const r=document.createRange();r.selectNodeContents(n);const q=r.getBoundingClientRect();if(!q.width||!q.height||q.bottom<=b)continue;if(!skip(n.parentElement))b=q.bottom}
+ return b}"""
+# floating bars at the bottom (phone menu, + button) would cover content and look muddy under the call to action
+BARS = r"""()=>{const H=innerHeight;document.querySelectorAll('body *').forEach(e=>{const c=getComputedStyle(e);if(c.position!=='fixed')return;
+ const r=e.getBoundingClientRect();if(r.height&&r.height<H*.25&&r.top>H*.6){e.style.setProperty('display','none','important');e.dataset.pinhid=1}})}"""
+
+
+def fit(pg, key, plan, app=""):
+    """Resize until the page fills the frame. Returns (width, share of the frame filled)."""
+    best = None
+    for w in ([w for (a, k), w in FORCE.items() if a in app and k == key] or ([plan[key]] if key in plan else WIDTHS)):
+        pg.set_viewport_size({"width": w, "height": round(w * 1.5)})
+        pg.wait_for_timeout(260)
+        pg.evaluate(CLEAN)
+        b = pg.evaluate(BOTTOM) / (w * 1.5)
+        if best is None or b > best[1]:
+            best = (w, b)
+        if b >= FILL:
+            best = (w, b); break
+    if pg.viewport_size["width"] != best[0]:
+        pg.set_viewport_size({"width": best[0], "height": round(best[0] * 1.5)}); pg.wait_for_timeout(300)
+    return best
+
+
 def shot(pg, path):
     pg.add_style_tag(content=HIDE)
-    pg.evaluate(CLEAN)
-    pg.wait_for_timeout(350)
+    pg.evaluate(CLEAN); pg.evaluate(BARS)
+    pg.wait_for_timeout(450)
     tmp = path + ".png"
     pg.screenshot(path=tmp)
-    Image.open(tmp).convert("RGB").resize((1000, 1500), Image.LANCZOS).save(path, quality=87)
+    Image.open(tmp).convert("RGB").resize((OUT_W, OUT_H), Image.LANCZOS).save(path, quality=86)
     os.remove(tmp)
 
 
-def run_job(b, job):
+def goto(pg, kind, sel, key):
+    pg.evaluate("()=>document.querySelectorAll('[data-pinhid]').forEach(e=>{e.style.removeProperty('display');delete e.dataset.pinhid})")
+    pg.set_viewport_size({"width": 1100, "height": 1650})
+    if kind == "hash":
+        pg.evaluate(f"()=>{{location.hash={sel.format(k=key)!r}}}"); ok = True
+    else:
+        ok = pg.evaluate(f"()=>{{const e=[...document.querySelectorAll({sel.format(k=key)!r})].find(x=>x.offsetParent!==null)||document.querySelector({sel.format(k=key)!r});if(!e)return false;e.click();return true}}")
+    pg.wait_for_timeout(900)
+    if key == "budget":  # Second Brain Quest, Pastel Pop: open a quiet day of the money calendar, as a buyer would
+        pg.evaluate("()=>{const e=document.querySelector('[data-act=bday][data-d$=\"-28\"]');if(e)e.click()}"); pg.wait_for_timeout(500)
+    return ok
+
+
+# Sample data follows the day of the capture. Pages that show a whole year look empty in January, so they get a December date.
+DAY = os.environ.get("CAPTURE_DATE", "2027-01-20T09:30:00")
+YEAR_DAY = "2026-12-28T09:30:00"
+YEAR_PAGES = {"year", "insights", "networth"}
+# pages where the automatic width squeezes words or cuts a column: (part of the demo path, page) -> width
+FORCE = {(a, k): w for a in ("second-brain-quest", "pastel-pop") for k, w in (("cleaning", 1100), ("budget", 1100), ("reminders", 900))}
+FORCE[("classly", "calendar")] = 770
+ONLY = set(filter(None, os.environ.get("ONLY_PAGES", "").split(",")))   # e.g. ONLY_PAGES=cleaning,networth
+
+
+def run_job(b, job, plans, short):
     slug, f, q, kind, sel, pages, theme = job
+    pages = [x for x in pages if not ONLY or x[0] in ONLY]
+    late = [x for x in pages if x[0] in YEAR_PAGES and "classly" not in slug]
+    rest = [x for x in pages if x not in late]
+    return sum(run_pages(b, job, plans, short, part, day) for part, day in ((rest, DAY), (late, YEAR_DAY)) if part)
+
+
+def run_pages(b, job, plans, short, pages, when):
+    slug, f, q, kind, sel, _, theme = job
     if not f.startswith("http") and not os.path.exists(f):
         print("skip", slug, "(no source)", f); return 0
     d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
-    if theme and theme[0] == "phone":  # phone layout fills a portrait pin better
-        pg = b.new_page(viewport={"width": 600, "height": 900}, device_scale_factor=2)
-    else:
-        pg = b.new_page(viewport={"width": 1100, "height": 1650})
+    pg = b.new_context(viewport={"width": 1100, "height": 1650}, device_scale_factor=2, locale="en-US").new_page()
+    if when:
+        pg.clock.set_fixed_time(datetime.datetime.fromisoformat(when))
     pg.on("pageerror", lambda e: None)
     pg.on("dialog", lambda dlg: dlg.dismiss())
     pg.goto((f if f.startswith("http") else "file://" + f) + q); pg.wait_for_timeout(2200)
@@ -126,15 +190,18 @@ def run_job(b, job):
         pg.evaluate(f"()=>{{const e=document.querySelector('[data-pal={theme[1]}]');if(e)e.click()}}"); pg.wait_for_timeout(500)
         pg.evaluate("()=>{const e=document.querySelector('[data-act=saveSettings]');if(e)e.click()}"); pg.wait_for_timeout(500)
     n = 0
+    plan = plans.setdefault(f, {})      # same app, other theme: same widths
     for key, label in pages:
-        if kind == "hash":
-            pg.evaluate(f"()=>{{location.hash={sel.format(k=key)!r}}}")
+        if not goto(pg, kind, sel, key):
+            print("  missing page", slug, key); continue
+        w, share = fit(pg, key, plan, f); plan[key] = w
+        name = f"screen-app-{slugify(label)}.jpg"
+        shot(pg, os.path.join(d, name))
+        if share < 0.77:
+            short[f"{slug}/{name}"] = round(share, 2)
         else:
-            ok = pg.evaluate(f"()=>{{const e=[...document.querySelectorAll({sel.format(k=key)!r})].find(x=>x.offsetParent!==null)||document.querySelector({sel.format(k=key)!r});if(!e)return false;e.click();return true}}")
-            if not ok:
-                print("  missing page", slug, key); continue
-        pg.wait_for_timeout(1300)
-        shot(pg, os.path.join(d, f"screen-app-{slugify(label)}.jpg"))
+            short.pop(f"{slug}/{name}", None)
+        print("  ", slug, key, w, round(share, 2), flush=True)
         n += 1
     pg.close()
     print(slug, n, "screens")
@@ -144,10 +211,14 @@ def run_job(b, job):
 def run(only=None):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
+        skipf = os.path.join(OUT, "skip.json")
+        plans = {}
         for job in JOBS:
             if only and job[0] not in only:
                 continue
-            run_job(b, job)
+            short = json.load(open(skipf)) if os.path.exists(skipf) else {}
+            run_job(b, job, plans, short)
+            json.dump(short, open(skipf, "w"), indent=1, sort_keys=True)
         b.close()
 
 
