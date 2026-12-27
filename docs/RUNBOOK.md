@@ -99,7 +99,8 @@ Sheet IDs: `Dashboard` 5, `Weekly KPIs` 4, `PDCA` 6, `Action plan` 7. Rows are 1
 - Never type into B or H-S: they are formulas, pre-filled down to row 60.
 - Each Sunday: make sure there is a row for the analysis week and for the current week (add the next Monday in column A if missing). Fill D-G for the analysis week following the data rules above (D from the daily CSV rows Monday-Sunday, E-G from the Monday-Sunday screenshot); if there is no export, use Buffer aggregated metrics for the channel and write "Buffer only, system pins" in W. Set C to `Final` for the analysis week, `Partial` for a week still maturing. A week can be refreshed the next Sunday (data keeps arriving); say so in W.
 - Row 2 (23-29 Nov) is the baseline before the system: fill D-G from the export if it covers those days.
-- Charts 1266621249 (Impressions per week) and 1471961795 (Outbound clicks per week) read the chart data block `Dashboard!B67:D126`. Google drops a chart series while its column has no number, so after filling D-G the first time, re-apply the series with `updateChartSpec`: same spec as now, plus series `{sheetId 5, rows 66-126, column index 2}` (impressions, LINE) and `{sheetId 5, rows 66-126, column index 3}` (clicks, COLUMN), headerCount 1. Check with get_spreadsheet that both charts have a series.
+- X Total audience, Y Engaged audience (from the Drive Overview screenshot), added 27 Dec 2026.
+- Charts 1266621249 (Impressions per week) and 1471961795 (Outbound clicks per week) read the chart data block `Dashboard!B106:D165` (moved 27 Dec 2026 when section B was added). Google drops a chart series while its column has no number; if a chart shows no line, re-apply the series with `updateChartSpec` (same spec, series on that block, headerCount 1). Check with get_spreadsheet that both charts have a series.
 
 **PDCA** (one row per week; columns A-H: Week start, Week end, Plan, Do, Check, Act, Actions, Cycle status Open/Closed):
 - Close the analysis week's row: complete Check with the final numbers vs the weekly targets in `Dashboard!F8:F17` (Plan was the goal and hypothesis), write Act (the decision: keep, change, stop), list the action numbers in G, set H to `Closed`.
@@ -111,7 +112,11 @@ Sheet IDs: `Dashboard` 5, `Weekly KPIs` 4, `PDCA` 6, `Action plan` 7. Rows are 1
 - Never delete rows; use `Cancelled`.
 - Late = deadline before today and status not Done/Cancelled (red in the sheet). List them in the email.
 
-**Dashboard**: formulas only, nothing to type, except the weekly targets in `F8:F17` (inputs). Change a target only if El Mehdi asks, or propose a new one in the email.
+**Dashboard** (two sections, 27 Dec 2026, El Mehdi): formulas only, nothing to type, except the weekly targets in `F8:F19` (inputs). Change a target only if El Mehdi asks, or propose a new one in the email.
+- Section A (rows 6-21) = ACCOUNT, from Weekly KPIs = the Drive export only.
+- Section B (rows 32-100) = PINS, from the `Buffer 30d` tab only (sheetId 8): KPI table system vs hand-posted vs system 7+ days vs under 7 days, by age, then system pins 7+ days old by format, product, board, layout, link type and page version.
+
+**Buffer 30d tab** (refresh every Sunday, before writing the report): replace rows 2+ with one row per pin Buffer sent in the last 30 days (sent date <= the metrics date), columns A-M: Pin (Pin log title, or the first 55 characters of the text for hand-posted pins), Sent (date serial), Age (days from Sent to the metrics date), Source (`System` if the Buffer post ID is in Pin log column N, else `Hand-posted`), Product (Pin log C without the edition in brackets; 'Second Brain Quest 2.0' -> 'Second Brain Quest'), Format, Layout, Board (Pin log E, F, I), Link (`link: x` in Pin log Notes; older pins `etsy`), Page (`Filled page` / `Empty page` from Notes, else `App screen / other`), Impressions, Saves, Pin clicks (Buffer lifetime). Hand-posted rows leave E-J empty. Clear leftover rows below the new data (values only, never delete the tab). Update P1 (metrics time) and P2 (window).
 
 ## Safety
 - Never put paid PDFs or full apps in this public repository; images only.
