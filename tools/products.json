@@ -420,5 +420,16 @@
   "focus": "center",
   "cta": "Try the free demo",
   "screen_cta": "Try the free demo"
+ },
+ "milestop": {
+  "name": "MileStop",
+  "sub": "Project management app",
+  "bg": "#FFF6D6",
+  "bg2": "#FFE38A",
+  "accent": "#F5B800",
+  "ink": "#1E1E1E",
+  "focus": "right",
+  "cta": "Try the free demo",
+  "screen_cta": "Try the free demo"
  }
 }

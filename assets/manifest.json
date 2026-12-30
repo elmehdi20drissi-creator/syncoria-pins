@@ -8006,6 +8006,41 @@
    }
   ]
  },
+ "milestop": {
+  "product": "MileStop",
+  "images": [
+   {
+    "file": "milestop/screen-app-home.jpg",
+    "kind": "screen-app",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "file": "milestop/screen-app-plan.jpg",
+    "kind": "screen-app",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "file": "milestop/screen-app-this-project.jpg",
+    "kind": "screen-app",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "file": "milestop/screen-app-toolbox.jpg",
+    "kind": "screen-app",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "file": "milestop/screen-app-work.jpg",
+    "kind": "screen-app",
+    "w": 1200,
+    "h": 1800
+   }
+  ]
+ },
  "pastel-pop-planner": {
   "product": "Pastel Pop Planner",
   "images": [

@@ -50,6 +50,9 @@ MAGNETS = [("home", "home"), ("today", "today"), ("calendar", "calendar"), ("cho
            ("family", "our-family"), ("sunday", "sunday-plan")]
 # Little Magnets demo only runs on syncoria.store, *.vercel.app or localhost: serve syncoria-store on localhost first
 #   (cd /home/claude/syncoria-store && python3 -m http.server 8766)
+MILES = [("home", "home"), ("plan", "plan"), ("tasks", "work"), ("tools", "toolbox"), ("setup", "this-project")]
+# MileStop demo (28 Dec 2026) also only runs on syncoria.store or localhost: same local server as Little Magnets
+MILES_URL = os.environ.get("MILES_URL", "http://localhost:8766/demo/milestop/index.html")
 MAGNETS_URL = os.environ.get("MAGNETS_URL", "http://localhost:8766/demo/little-magnets/index.html")
 STOCKP = [("dash", "Dashboard"), ("products", "Products"), ("moves", "Stock in and out"), ("reorder", "Reorder"),
           ("materials", "Materials and recipes"), ("planner", "Production planner"), ("pos", "Purchase orders"),
@@ -74,6 +77,7 @@ JOBS += [
     ("lamplit-night", f"{STORE}/demo/lamplit/index.html", "?theme=night", "hash", "#/{k}", LAMP, None),
     ("little-reset", f"{STORE}/demo/little-reset/index.html", "", "click", "[data-k='{k}']", RESET, ("phone", None)),
     ("little-magnets", MAGNETS_URL, "?lang=en", "hash", "#{k}", MAGNETS, ("phone", None)),
+    ("milestop", MILES_URL, "?lang=en", "hash", "#{k}", MILES, None),
     ("inventory-tracker", STOCK, "", "click", "[data-a=go][data-v='{k}']", STOCKP, None),
 ]
 for slug, pal in [("penny-garden", "sage"), ("penny-garden-ocean", "ocean"), ("penny-garden-blush", "blush"),
